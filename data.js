@@ -36,8 +36,30 @@ const siteData = {
   // ---------- 公开 Workshop ----------
   // 首页显示 featuredWorkshopId 指定的课程。
   // status 可填写：coming_soon、open、full、closed、ended。
-  featuredWorkshopId: "ai-exam-language-2026-09",
+  featuredWorkshopId: "codex-timetable-2026-12",
   workshops: [
+    {
+      "id": "codex-timetable-2026-12",
+      "slug": "codex-timetable",
+      "title": "用 AI 排学校时间表｜Codex 实作课",
+      "label": "Irene 老师｜教师实作课",
+      "subtitle": "从排课规则到可打印课表",
+      "image": "images/codex-timetable-workshop-202612.jpg",
+      "imageAlt": "Codex 排课实作课海报与个人课表示例",
+      "date": "2026-12-20",
+      "dateLabel": "12 月 20 日（星期日）晚上 7:00–10:00",
+      "time": "12 月 23 日（星期三）上午 10:00–下午 1:00",
+      "duration": "3 小时",
+      "deliveryMode": "线上实作｜每场最多 20 人",
+      "summary": "两场内容相同，任选一场。跟着 Irene 老师用 Codex 整理排课规则、查撞课和漏排，输出可打印的课表。",
+      "earlyBirdPrice": null,
+      "regularPrice": 98,
+      "earlyBirdDeadline": "",
+      "status": "open",
+      "detailUrl": "codex-timetable.html",
+      "registrationUrl": "",
+      "testimonialIndexes": []
+    },
     {
       id: "ai-writing-workshop-2",
       slug: "ai-writing-workshop-2",

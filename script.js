@@ -62,8 +62,8 @@ function getWorkshopBySlug(data, slug) {
 }
 
 function getHomepageWorkshop(data) {
-  const workshop = getFeaturedWorkshop(data);
-  return workshop && !["ended", "completed"].includes(workshop.status) ? workshop : null;
+  // Keep the latest featured course visible after registration closes.
+  return getFeaturedWorkshop(data);
 }
 
 function renderHero() {

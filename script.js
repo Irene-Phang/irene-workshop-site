@@ -333,6 +333,7 @@ function getCompletedWorkshops() {
   const ended = (siteData.workshops || [])
     .filter((workshop) => ["ended", "completed"].includes(workshop.status) && workshop.image && !seen.has(workshop.id));
   return [...past, ...ended]
+    .filter((workshop) => workshop.id !== siteData.featuredWorkshopId)
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 }
 

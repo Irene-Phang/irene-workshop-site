@@ -303,7 +303,8 @@ function renderTestimonials() {
     return;
   }
 
-  const cards = siteData.testimonials.map((testimonial) => {
+  // Most recent testimonials are appended to data.js; show them first on the homepage.
+  const cards = [...siteData.testimonials].reverse().map((testimonial) => {
     const card = document.createElement("blockquote");
     const quote = document.createElement("p");
     const author = document.createElement("footer");

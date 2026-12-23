@@ -51,11 +51,11 @@ const siteData = {
       "time": "12 月 23 日（星期三）上午 10:00–下午 1:00",
       "duration": "3 小时",
       "deliveryMode": "线上实作｜每场最多 20 人",
-      "summary": "两场内容相同，任选一场。跟着 Irene 老师用 Codex 整理排课规则、查撞课和漏排，输出可打印的课表。",
+      "summary": "跟着 Irene 老师用 Codex 整理排课规则、查撞课和漏排，输出可打印的课表。",
       "earlyBirdPrice": null,
       "regularPrice": 98,
       "earlyBirdDeadline": "",
-      "status": "open",
+      "status": "ended",
       "detailUrl": "codex-timetable.html",
       "registrationUrl": "",
       "testimonialIndexes": []

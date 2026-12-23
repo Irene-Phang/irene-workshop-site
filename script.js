@@ -61,6 +61,11 @@ function getWorkshopBySlug(data, slug) {
   return getFeaturedWorkshop(data);
 }
 
+function getHomepageWorkshop(data) {
+  const workshop = getFeaturedWorkshop(data);
+  return workshop && !["ended", "completed"].includes(workshop.status) ? workshop : null;
+}
+
 function renderHero() {
   const hero = document.querySelector('[data-section="hero"]');
 
@@ -92,6 +97,7 @@ function renderHero() {
   statement.textContent = siteData.hero.statement;
 
   siteData.hero.actions.forEach((action) => {
+    if (action.href === "#latest-workshop" && !getHomepageWorkshop(siteData)) return;
     const link = document.createElement("a");
     link.className = `button button--${action.style}`;
     link.href = action.href;
@@ -274,7 +280,7 @@ function renderCurrentWorkshop() {
     return;
   }
 
-  const workshop = getFeaturedWorkshop(siteData);
+  const workshop = getHomepageWorkshop(siteData);
   if (!workshop) {
     return;
   }
@@ -317,12 +323,16 @@ function renderTestimonials() {
 }
 
 function getCompletedWorkshops() {
-  if (typeof siteData === "undefined" || !Array.isArray(siteData.pastWorkshops)) {
-    return [];
-  }
+  if (typeof siteData === "undefined") return [];
 
-  return siteData.pastWorkshops
-    .filter((workshop) => workshop.status === "completed" && workshop.image)
+  // Completed public courses automatically enter the archive, keeping existing
+  // curated archive posters when a course already has a historical entry.
+  const past = (siteData.pastWorkshops || [])
+    .filter((workshop) => workshop.status === "completed" && workshop.image);
+  const seen = new Set(past.map((workshop) => workshop.id));
+  const ended = (siteData.workshops || [])
+    .filter((workshop) => ["ended", "completed"].includes(workshop.status) && workshop.image && !seen.has(workshop.id));
+  return [...past, ...ended]
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 }
 

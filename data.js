@@ -55,9 +55,9 @@ const siteData = {
       "earlyBirdPrice": null,
       "regularPrice": 98,
       "earlyBirdDeadline": "",
-      "status": "open",
+      "status": "ended",
       "detailUrl": "codex-timetable.html",
-      "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfdPoBEgF3z9WfRqNTRhzGgv60yqDPKPg4nnRfh7m-tsU2HJA/viewform?usp=header",
+      "registrationUrl": "",
       "testimonialIndexes": []
     },
     {
